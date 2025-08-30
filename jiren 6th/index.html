@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="text-align: center;">
+    <button onclick="payWithPaystack()">$500,000,000.00</button>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+  function payWithPaystack() {
+    let handler = PaystackPop.setup({
+      key: 'YOUR_PUBLIC_KEY', // Replace with your public key
+      email: 'customer@example.com', // Replace with customer's email
+      amount: 10000, // Amount in kobo (e.g., 100 NGN = 10000 kobo)
+      currency: "NGN", // Replace with the desired currency
+      ref: 'YOUR_UNIQUE_REFERENCE', // Replace with a unique transaction reference
+      callback: function(response){
+          // Handle successful payment, verify transaction on server
+          // e.g., call your server endpoint to verify the transaction
+          console.log(response);
+      },
+      onClose: function(){
+          // Handle when the payment modal is closed
+          alert('Payment cancelled');
+      }
+    });
+    handler.openIframe();
+  }
+</script>
+ <button onclick="payWithPaystack()">$500,000,000.00</button>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+  function payWithPaystack() {
+    let handler = PaystackPop.setup({
+      key: 'YOUR_PUBLIC_KEY', // Replace with your public key
+      email: 'customer@example.com', // Replace with customer's email
+      amount: 10000, // Amount in kobo (e.g., 100 NGN = 10000 kobo)
+      currency: "NGN", // Replace with the desired currency
+      ref: 'YOUR_UNIQUE_REFERENCE', // Replace with a unique transaction reference
+      callback: function(response){
+          // Handle successful payment, verify transaction on server
+          // e.g., call your server endpoint to verify the transaction
+          console.log(response);
+      },
+      onClose: function(){
+          // Handle when the payment modal is closed
+          alert('Payment cancelled');
+      }
+    });
+    handler.openIframe();
+  }
+</script>
+</body>
+</html>
